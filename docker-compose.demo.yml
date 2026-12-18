@@ -1,0 +1,20 @@
+services:
+  clinic_demo:
+    build: .
+    container_name: clinic_demo_app
+    ports:
+      - "${DEMO_PORT:-8095}:5007"
+    environment:
+      - PORT=8095
+      - DEMO_MODE=1
+      - CLINIC_NAME=عيادة لوميير للتجميل والليزر
+      - CLINIC_SHORT_NAME=عيادة لوميير للتجميل
+      - THIS_BRANCH_KEY=demo_clinic
+      - THIS_BRANCH_NAME=نسخة تجريبية - نظام إدارة العيادات ومراكز التجميل
+      - DB_PATH=/app/data/demo_clinic.db
+      - POS_SECRET=clinic_demo_instance_secret_key_2026
+    volumes:
+      - ./demo_data:/app/data
+      - ./demo_backups:/app/backups
+      - ./demo_exports:/app/exports
+    restart: unless-stopped

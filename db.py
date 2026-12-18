@@ -14,7 +14,9 @@ BACKUPS_DIR = os.path.join(os.path.dirname(__file__), "backups")
 root_db = os.path.join(os.path.dirname(__file__), "verde_clinic.db")
 data_db = os.path.join(DATA_DIR, "verde_clinic.db")
 
-if os.path.isfile(root_db):
+if os.environ.get("DB_PATH"):
+    DB_PATH = os.environ.get("DB_PATH")
+elif os.path.isfile(root_db):
     DB_PATH = root_db
 else:
     DB_PATH = data_db

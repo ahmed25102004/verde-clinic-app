@@ -793,7 +793,8 @@ def export_day():
     sub_font = Font(name="Segoe UI", size=11, bold=True, color="475569")
     
     ws.merge_cells("A1:J1")
-    ws["A1"] = "عيادة الدكتورة بسمة رياض - كشف المواعيد والحجوزات اليومية"
+    clinic_title = os.environ.get("CLINIC_NAME", "عيادة الدكتورة بسمة رياض")
+    ws["A1"] = f"{clinic_title} - كشف المواعيد والحجوزات اليومية"
     ws["A1"].font = title_font
     ws["A1"].alignment = Alignment(horizontal="center", vertical="center")
     ws.row_dimensions[1].height = 28

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>تسجيل الدخول - عيادة الدكتورة بسمة رياض</title>
+  <title>تسجيل الدخول - {{ clinic_name }}</title>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -237,7 +237,10 @@
       </div>
 
       <!-- Main Clinic Title -->
-      <h1 class="clinic-title mb-1">عيادة الدكتورة بسمة رياض</h1>
+      <h1 class="clinic-title mb-1">{{ clinic_name }}</h1>
+      {% if is_demo %}
+      <span class="badge bg-info text-dark mb-2 px-3 py-1 rounded-pill fw-bold">نسخة تجريبية للعرض والتصوير (Demo)</span>
+      {% endif %}
       <p class="clinic-subtitle mb-2">إدارة المواعيد - الحجوزات - السجلات الطبية - الفواتير والحسابات</p>
 
       <!-- ECG Heartbeat Pulse Divider -->
@@ -282,9 +285,15 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-medical w-100 mb-0">
+        <button type="submit" class="btn btn-medical w-100 {% if is_demo %}mb-3{% else %}mb-0{% endif %}">
           تسجيل الدخول <i class="bi bi-arrow-left ms-2"></i>
         </button>
+
+        {% if is_demo %}
+        <div class="demo-credentials-banner text-center">
+          <i class="bi bi-info-circle me-1"></i> بيانات النسخة التجريبية: <strong>ID: 1</strong> | <strong>كلمة السر: 1234567</strong>
+        </div>
+        {% endif %}
       </form>
     </div>
   </div>

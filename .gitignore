@@ -46,6 +46,9 @@ env.bak/
 # Exports and Backups
 exports/
 backups/
+demo_data/
+demo_backups/
+demo_exports/
 
 # OS files
 .DS_Store

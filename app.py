@@ -187,7 +187,17 @@ _last_public_signup_check = 0
 
 @app.context_processor
 def inject_global_vars():
-    res = {'allow_public_signup': False, 'unread_count': 0, 'notifications': []}
+    clinic_name = os.environ.get('CLINIC_NAME', 'عيادة الدكتورة بسمة رياض')
+    clinic_short_name = os.environ.get('CLINIC_SHORT_NAME', 'عيادة د. بسمة رياض')
+    is_demo = (os.environ.get('DEMO_MODE', '0') == '1')
+    res = {
+        'allow_public_signup': False,
+        'unread_count': 0,
+        'notifications': [],
+        'clinic_name': clinic_name,
+        'clinic_short_name': clinic_short_name,
+        'is_demo': is_demo
+    }
     if request.path.startswith('/static'):
         return res
 
